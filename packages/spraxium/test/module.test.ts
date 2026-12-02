@@ -68,9 +68,6 @@ describe('native RPC module lifecycle', () => {
     const host: RpcFrameworkHost = {
       configuration: () => config(),
       isShardChild: () => false,
-      assertCompatible: vi.fn(),
-      registerParent: vi.fn(),
-      onShutdown: vi.fn(),
     };
     const registry = new RpcRegistry();
     const lifecycle = new RpcLifecycle(host, registry, new RpcConfigResolver());

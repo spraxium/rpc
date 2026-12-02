@@ -8,8 +8,11 @@ const adapter = JSON.parse(
 );
 const frameworkPackages = ['@spraxium/common', '@spraxium/core', '@spraxium/logger'];
 
-if (!/^[a-f0-9]{40}$/.test(compatibility.ref ?? '') || typeof compatibility.version !== 'string') {
-  throw new Error('Record the tested framework commit and version before publishing the RPC adapter.');
+if (
+  !/^\d+\.\d+\.\d+$/.test(compatibility.version ?? '') ||
+  compatibility.tag !== `@spraxium/core@${compatibility.version}`
+) {
+  throw new Error('Record the target framework release tag and version before publishing the RPC adapter.');
 }
 for (const name of frameworkPackages) {
   if (

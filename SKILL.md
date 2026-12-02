@@ -31,7 +31,7 @@ Start with a read when you can choose the order. A good first route already has 
 
 ## Wire the bot to one method
 
-Install the adapter in the bot. Add a `defineRpc` entry to the existing plugins and import `RpcModule` in the root module. Register the new handler as a provider in the feature that owns it. Use an existing service through dependency injection when it already enforces project rules. Keep Discord client and permission logic in the bot so commands and RPC calls share the same behavior.
+Install the adapter in the bot. Add `@spraxium/rpc` under `plugins` in `spraxium.config.ts` to load the gateway. Register the new handler as a provider in the feature that owns it. Use an existing service through dependency injection when it already enforces project rules. Keep Discord client and permission logic in the bot so commands and RPC calls share the same behavior.
 
 Use names that describe an operation, such as `guild.get` or `guild.stats`. Guild routing needs `guildId` as a string at the top level, and schemas must keep that ID. Use singleton routing for an operation with one owner, such as a health check. Return plain JSON with the fields the backend needs. Never put the full Discord client or objects with methods on the wire. Add input and response schemas when the shape needs runtime checks.
 

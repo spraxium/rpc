@@ -29,7 +29,6 @@ export class RpcLifecycle implements SpraxiumOnBoot, SpraxiumOnShutdown {
   ) {}
 
   onBoot(): void {
-    this.host.assertCompatible();
     const raw = this.host.configuration();
     if (!raw || raw.enabled === false) return;
 

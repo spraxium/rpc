@@ -1,5 +1,11 @@
 # @spraxium/rpc
 
+## 0.11.0
+
+### Minor Changes
+
+- Support the Spraxium 0.11.0 plugin contract. Load the RPC adapter by package name and initialize its worker or shard-manager gateway with the application’s options.
+
 ## 0.10.0
 
 - Run authenticated provider methods in a Spraxium bot and route guild calls to the owning shard.

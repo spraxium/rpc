@@ -12,8 +12,7 @@ it('loads the TypeScript bot configuration and resolves providers', async () => 
       `
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
-import { ConfigLoader, ConfigStore, ModuleLoader } from '@spraxium/core';
-import { defineRpc } from '@spraxium/rpc';
+import { ConfigLoader, ModuleLoader, PluginResolver } from '@spraxium/core';
 import { Client } from 'discord.js';
 import { GuildModule } from './dist/src/guild.module.js';
 import { GuildRpcService } from './dist/src/guild-rpc.service.js';
@@ -23,8 +22,9 @@ delete process.env.SPRAXIUM_RPC_TLS_KEY;
 delete process.env.SPRAXIUM_RPC_TLS_CERT;
 for (const mode of ['development', 'production']) {
   process.env.NODE_ENV = mode;
-  await ConfigLoader.load();
-  const config = ConfigStore.getPluginConfig(defineRpc);
+  const raw = await ConfigLoader.load();
+  const [plugin] = await new PluginResolver().resolve(raw.plugins);
+  const config = plugin.options;
   assert.equal(config?.token, process.env.SPRAXIUM_RPC_TOKEN);
   assert.deepEqual(config?.permissions, ['guild:read']);
 }

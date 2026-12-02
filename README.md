@@ -7,7 +7,7 @@
 
 Use RPC when a separate process needs something from your Spraxium bot. A dashboard can ask for a guild's name and get JSON back. The Discord token stays in the bot.
 
-Put `@spraxium/rpc` in the bot and `@spraxium/rpc-client` in your backend. Use Spraxium framework 0.10.0 or a later 0.10 patch. Follow the three files under [First call](#first-call). For a web project with `@spraxium/http`, keep the route in your backend and [move the bot call](#migrate-from-http). [Full guide](https://spraxium.com/en/guide/rpc-quickstart) · [HTTP migration](https://spraxium.com/en/guide/rpc-http-migration)
+Put `@spraxium/rpc` in the bot and `@spraxium/rpc-client` in your backend. Use Spraxium framework 0.11.x. Follow the three files under [First call](#first-call). For a web project with `@spraxium/http`, keep the route in your backend and [move the bot call](#migrate-from-http). [Full guide](https://spraxium.com/en/guide/rpc-quickstart) · [HTTP migration](https://spraxium.com/en/guide/rpc-http-migration)
 
 Starting with RPC 0.10.1, the bot can also call your backend. Run [`@spraxium/rpc-server`](packages/server) in the backend and use the same client package in the bot. It's a separate gateway with its own URL and token. The [two-way NestJS guide](https://spraxium.com/en/guide/rpc-nestjs-two-way) shows both directions and includes a plain Node.js example.
 
@@ -15,10 +15,10 @@ Starting with RPC 0.10.1, the bot can also call your backend. Run [`@spraxium/rp
 
 ~~~sh
 # Bot
-pnpm add @spraxium/rpc@0.10.1
+pnpm add @spraxium/rpc@0.11.0
 
 # Backend
-pnpm add @spraxium/rpc-client@0.10.1
+pnpm add @spraxium/rpc-client@0.11.0
 ~~~
 
 Generate a secret and set it as `SPRAXIUM_RPC_TOKEN` in both processes.
@@ -31,15 +31,14 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ~~~ts
 import { defineConfig } from '@spraxium/core';
-import { defineRpc } from '@spraxium/rpc';
 
 export default defineConfig({
-  plugins: [
-    defineRpc({
+  plugins: {
+    '@spraxium/rpc': {
       token: process.env.SPRAXIUM_RPC_TOKEN ?? '',
       permissions: ['bot:read'],
-    }),
-  ],
+    },
+  },
 });
 ~~~
 
@@ -47,7 +46,7 @@ export default defineConfig({
 
 ~~~ts
 import { Injectable, Module } from '@spraxium/common';
-import { RpcHandler, RpcModule } from '@spraxium/rpc';
+import { RpcHandler } from '@spraxium/rpc';
 
 @Injectable()
 class HealthService {
@@ -60,7 +59,7 @@ class HealthService {
   }
 }
 
-@Module({ imports: [RpcModule], providers: [HealthService] })
+@Module({ providers: [HealthService] })
 export class AppModule {}
 ~~~
 

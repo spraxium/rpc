@@ -1,6 +1,6 @@
 {
   "name": "@spraxium/rpc-server",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "Authenticated Spraxium RPC gateway for Node.js applications",
   "homepage": "https://spraxium.com/en/guide/rpc-nestjs-two-way",
   "bugs": { "url": "https://github.com/spraxium/rpc/issues" },

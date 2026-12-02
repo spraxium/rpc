@@ -17,6 +17,10 @@ engineStrict: true
 pmOnFail: download
 disallowWorkspaceCycles: true
 minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - '@spraxium/common@0.11.0'
+  - '@spraxium/core@0.11.0'
+  - '@spraxium/logger@0.11.0'
 allowBuilds:
   '@biomejs/biome': true
   '@bufbuild/buf': true

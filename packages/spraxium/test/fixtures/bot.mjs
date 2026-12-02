@@ -1,7 +1,10 @@
 import 'reflect-metadata';
+
+import { fileURLToPath } from 'node:url';
+
 import { Module } from '@spraxium/common';
-import { ConfigStore, ModuleLoader } from '@spraxium/core';
-import { defineRpc, RpcHandler, RpcModule } from '@spraxium/rpc';
+import { ModuleLoader, PluginResolver } from '@spraxium/core';
+import { RpcHandler, RpcModule } from '@spraxium/rpc';
 import { Client } from 'discord.js';
 
 class GuildService {
@@ -38,18 +41,24 @@ Module({ imports: [RpcModule] })(SharedModule);
 class AppModule {}
 
 Module({ imports: [FeatureModule, RpcModule, SharedModule], providers: [GuildHandler] })(AppModule);
-ConfigStore.load({
-  plugins: [
-    defineRpc({
+const plugins = await new PluginResolver().resolve(
+  {
+    '@spraxium/rpc': {
       port: 0,
       token: 'test-credential-with-more-than-32-characters',
       permissions: ['guild:read'],
-    }),
-  ],
-});
+    },
+  },
+  fileURLToPath(new URL('.', import.meta.url)),
+);
 const client = new Client({ intents: [] });
 const loader = new ModuleLoader();
-loader.load(AppModule, client);
+loader.load(
+  AppModule,
+  client,
+  new Map(plugins.map(({ definition, options }) => [definition.configToken, options])),
+  plugins.map(({ definition }) => definition.module),
+);
 await loader.runBootHooks();
 await loader.runReadyHooks(client);
 process.send?.({ kind: 'test-ready' });

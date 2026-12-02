@@ -2,33 +2,32 @@
 
 Run an authenticated RPC gateway inside a Spraxium Discord bot. A separate Node.js backend can call a registered method and receive JSON while the Discord token stays in the bot.
 
-Use Spraxium 0.10.x and Discord.js 14.28.1 or a compatible 14.x release. Install the adapter in the bot.
+Use Spraxium 0.11.x and Discord.js 14.28.1 or a compatible 14.x release. Install the adapter in the bot.
 
 ```sh
 pnpm add @spraxium/rpc
 ```
 
-Add `defineRpc` to the plugins in `spraxium.config.ts`. The gateway defaults to `127.0.0.1:4300`.
+Add `@spraxium/rpc` to the plugins in `spraxium.config.ts`. The gateway defaults to `127.0.0.1:4300`.
 
 ```ts
 import { defineConfig } from '@spraxium/core';
-import { defineRpc } from '@spraxium/rpc';
 
 export default defineConfig({
-  plugins: [
-    defineRpc({
+  plugins: {
+    '@spraxium/rpc': {
       token: process.env.SPRAXIUM_RPC_TOKEN ?? '',
       permissions: ['bot:read'],
-    }),
-  ],
+    },
+  },
 });
 ```
 
-Import `RpcModule` and register a provider with a handler. This example can run in a single bot process or in a sharded bot.
+Register a feature provider with a handler. This example can run in a single bot process or in a sharded bot.
 
 ```ts
 import { Injectable, Module } from '@spraxium/common';
-import { RpcHandler, RpcModule } from '@spraxium/rpc';
+import { RpcHandler } from '@spraxium/rpc';
 
 @Injectable()
 class HealthService {
@@ -38,7 +37,7 @@ class HealthService {
   }
 }
 
-@Module({ imports: [RpcModule], providers: [HealthService] })
+@Module({ providers: [HealthService] })
 export class AppModule {}
 ```
 

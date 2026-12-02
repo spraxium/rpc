@@ -1,20 +1,16 @@
 import type { ShardingManager } from 'discord.js';
+
+import type { RpcConfig } from '../configuration/interfaces/rpc-config.interface';
 import type { RpcConfigResolver } from '../configuration/rpc-config.resolver';
 import { RpcShardDispatcher } from '../sharding/rpc-shard-dispatcher.service';
-import type { RpcFrameworkHost } from './interfaces/rpc-framework-host.interface';
 import { RpcRuntimeComposition } from './rpc-runtime.composition';
 
 export class RpcParentGateway {
-  constructor(
-    private readonly host: RpcFrameworkHost,
-    private readonly resolver: RpcConfigResolver,
-  ) {}
+  constructor(private readonly resolver: RpcConfigResolver) {}
 
-  async start(manager: ShardingManager): Promise<void> {
-    const raw = this.host.configuration();
-    if (!raw || raw.enabled === false) return;
+  async start(manager: ShardingManager, raw: Readonly<RpcConfig>): Promise<void | (() => Promise<void>)> {
+    if (raw.enabled === false) return;
 
-    this.host.assertCompatible();
     const config = this.resolver.resolve(raw);
 
     if (typeof manager.totalShards !== 'number') throw new Error('Discord shard count was not resolved.');
@@ -30,6 +26,6 @@ export class RpcParentGateway {
       throw error;
     }
 
-    this.host.onShutdown(server.close.bind(server));
+    return server.close.bind(server);
   }
 }

@@ -1,7 +1,6 @@
-import { ConfigStore, ParentHookRegistry } from '@spraxium/core';
 import { RpcServer } from '@spraxium/rpc-server/runtime';
 import { describe, expect, it, vi } from 'vitest';
-import { defineRpc } from '../src/configuration/rpc.config';
+
 import { RpcConfigResolver } from '../src/configuration/rpc-config.resolver';
 import { RpcRegistry } from '../src/handlers/rpc-handler.registry';
 import { RpcLifecycle } from '../src/integration/rpc.lifecycle';
@@ -11,14 +10,14 @@ import { config, token } from './helpers';
 describe('secure configuration', () => {
   it('does not start a listener when configuration is absent or explicitly disabled', async () => {
     const start = vi.spyOn(RpcServer.prototype, 'start');
-    const shutdown = vi.fn();
-    const restore = Object.getOwnPropertyDescriptor(ParentHookRegistry, 'onShutdown');
-    Object.defineProperty(ParentHookRegistry, 'onShutdown', { value: shutdown, configurable: true });
 
     try {
-      for (const plugins of [[], [defineRpc({ enabled: false, auth: { tokens: [] } })]]) {
-        ConfigStore.load({ plugins });
-        const lifecycle = new RpcLifecycle(new SpraxiumRpcHost(), new RpcRegistry(), new RpcConfigResolver());
+      for (const options of [undefined, { enabled: false, auth: { tokens: [] } }]) {
+        const lifecycle = new RpcLifecycle(
+          new SpraxiumRpcHost(options),
+          new RpcRegistry(),
+          new RpcConfigResolver(),
+        );
         lifecycle.onBoot();
         await lifecycle.onApplicationReady();
         await lifecycle.onShutdown();
@@ -27,16 +26,6 @@ describe('secure configuration', () => {
       expect(start).not.toHaveBeenCalled();
     } finally {
       start.mockRestore();
-      ConfigStore.reset();
-
-      if (restore) Object.defineProperty(ParentHookRegistry, 'onShutdown', restore);
-      else Reflect.deleteProperty(ParentHookRegistry, 'onShutdown');
-    }
-  });
-
-  it('rejects a framework without the required integration capabilities', () => {
-    if (!('onShutdown' in ParentHookRegistry)) {
-      expect(() => new SpraxiumRpcHost().assertCompatible()).toThrow('framework packages starting at 0.10.0');
     }
   });
 

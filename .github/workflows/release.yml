@@ -109,6 +109,14 @@ jobs:
             tar -xOf "$archive" package/README.md >/dev/null
           done
 
+          adapter="$archives/spraxium-rpc-$RELEASE_VERSION.tgz"
+          core_range="$(tar -xOf "$adapter" package/package.json | jq -er '.peerDependencies["@spraxium/core"]')"
+          tar -xOf "$adapter" package/dist/spraxium.plugin.json | jq -e \
+            --arg version "$RELEASE_VERSION" --arg core "$core_range" '
+              .apiVersion == 1 and .id == "@spraxium/rpc" and .version == $version and
+              .compatibility == $core and (.schema | type) == "object" and (.defaults | type) == "object"
+            ' >/dev/null
+
       - name: Upload release files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

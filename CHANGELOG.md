@@ -31,5 +31,3 @@ RPC lets your web framework own the public API and its access rules. Spraxium ca
 - English · [Start using RPC](https://spraxium.com/en/guide/rpc-quickstart) · [Migrate from HTTP](https://spraxium.com/en/guide/rpc-http-migration)
 - Português · [Comece com RPC](https://spraxium.com/pt/guide/rpc-quickstart) · [Migre do HTTP](https://spraxium.com/pt/guide/rpc-http-migration)
 - Español · [Empieza con RPC](https://spraxium.com/es/guide/rpc-quickstart) · [Migra desde HTTP](https://spraxium.com/es/guide/rpc-http-migration)
-
-If you use a coding agent, give it the [migration skill](SKILL.md) and the walkthrough for your language.

@@ -120,6 +120,6 @@ const guild = await rpc.call('guild.get', { guildId }, { timeoutMs: 3_000 });
 
 After moving your last route, remove `HttpModule`, `defineHttp` and `@spraxium/http`.
 
-All examples are written in TypeScript. Run `pnpm build`, then start the bot and one backend from the [examples guide](https://spraxium.com/en/guide/rpc-backends). The standalone client examples include an ESM entry point and a CommonJS entry point built from `commonjs.cts`. [Example source](examples) · [Migration skill](SKILL.md) · [Contributing](CONTRIBUTING.md)
+All examples are written in TypeScript. Run `pnpm build`, then start the bot and one backend. The standalone client examples include an ESM entry point and a CommonJS entry point built from `commonjs.cts`. [Examples guide](https://spraxium.com/en/guide/rpc-backends) · [Example source](examples) · [Contributing](CONTRIBUTING.md)
 
-For a coding agent, open the [migration skill](SKILL.md) and name the routes to move. Read the migration walkthrough in [English](https://spraxium.com/en/guide/rpc-http-migration), [português](https://spraxium.com/pt/guide/rpc-http-migration), or [español](https://spraxium.com/es/guide/rpc-http-migration).
+The migration walkthrough shows how to move routes one at a time and keep their access checks. [English](https://spraxium.com/en/guide/rpc-http-migration) · [Português](https://spraxium.com/pt/guide/rpc-http-migration) · [Español](https://spraxium.com/es/guide/rpc-http-migration)

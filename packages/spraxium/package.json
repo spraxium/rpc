@@ -27,7 +27,8 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsdown && node ../../scripts/write-plugin-manifest.mjs",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
     "prepublishOnly": "node ../../scripts/verify-framework.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

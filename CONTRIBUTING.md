@@ -7,16 +7,45 @@ pnpm install --frozen-lockfile
 pnpm check
 ~~~
 
-Run `pnpm test:examples` for backend integrations and `pnpm test:interop` for changes to the transport. After changing the adapter or the framework hooks, use `pnpm test:framework` with a compatible framework fixture. The tests use local processes and no Discord login.
+Run `pnpm test:examples` for backend integrations and `pnpm test:interop` for changes to the transport. After changing the adapter or the framework hooks, run `pnpm test:framework`. It builds the packages and runs the bundled bot fixture in separate local processes without logging in to Discord. Set `RPC_FRAMEWORK_FIXTURE` to the path of another compatible fixture to run it instead.
 
 The bot adapter lives in `packages/spraxium`, the standalone gateway and shared server runtime in `packages/server`, the Node.js client in `packages/client`, and the wire contract in `packages/protocol`. When editing `gateway.proto`, run `pnpm proto:generate` and commit the generated file with the schema. CI checks the committed v1 descriptor for incompatible changes.
 
-Keep behavior with the class that owns it. Pass dependencies through constructors and document public methods with JSDoc. Use a Conventional Commit subject. Include the reason for the change and the checks you ran in the pull request. Report security issues privately as described in [SECURITY.md](SECURITY.md).
+Keep behavior with the class that owns it. Pass dependencies through constructors and document public methods with JSDoc. Include the reason for the change and the checks you ran in the pull request. Report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## Commit convention
+
+Commits are validated by Commitlint and Husky using Conventional Commits with a mandatory leading emoji and scope (up to 200 characters):
+
+~~~text
+<emoji> <type>(<scope>): <description>
+~~~
+
+| Emoji | Type | When to use |
+| --- | --- | --- |
+| ✨ | `feat` | New feature |
+| 🐛 | `fix` | Bug fix |
+| 📝 | `docs` | Documentation only |
+| ♻️ | `refactor` | Code change that neither fixes a bug nor adds a feature |
+| ✅ | `test` | Adding or updating tests |
+| 🔧 | `chore` | Build process, tooling, dependencies |
+| ⚡️ | `perf` | Performance improvement |
+| 🔒️ | `security` | Security fix or hardening |
+| 🚀 | `release` | Release or version bump |
+| 💥 | `breaking` | Breaking change |
+
+Use the affected area as the scope, such as `rpc`, `client`, `server`, `protocol`, `ci`, or `repo`.
+
+~~~text
+✨ feat(server): support custom request deadlines
+🐛 fix(client): close idle stream on cancellation
+🔧 chore(ci): automate changeset releases
+~~~
 
 ## npm release
 
-A push to `main` that changes the package manifests starts **Stage RPC release**. The workflow tests, packs, and stages the version in the manifests. Review the artifacts in npm and approve the pending packages with 2FA. For a manual archive check, run the workflow with `prepare`.
+Record package changes with `pnpm changeset` in your pull request. All RPC packages share a fixed version in `.changeset/config.json`.
 
-Publish the compatible framework version first. Configure each RPC package to allow staged publishing from the `release.yml` workflow in `spraxium/rpc`. An npm scope maintainer stages a new package for the first time and sets up its trusted publisher.
+When a changeset lands on `main`, the **Release** workflow (`release.yml`) runs the verification suite and opens or updates the version pull request (`🚀 release(rpc): bump package versions`). Merging that pull request into `main` builds and publishes the updated packages to npm automatically through OIDC trusted publishing and creates the release tags.
 
-Keep the RPC packages at the same version. Use `pnpm changeset` to record a change and `pnpm version` to apply the plan when cutting a new version. Release notes for versions already assigned in the manifests use `none` so Changesets does not bump them again.
+Publish the compatible framework version before merging a release that raises the framework peer range, and keep `compatibility/framework.json` aligned with `packages/spraxium/package.json`. Configure `release.yml` in `spraxium/rpc` as a trusted publisher for each RPC package on npm and enable the `npm publish` action.

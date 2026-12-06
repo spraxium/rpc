@@ -5,17 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { expect, it } from 'vitest';
+import { pnpm } from './pnpm';
 
 const execute = promisify(execFile);
-
-async function pnpm(args: Array<string>, cwd: string) {
-  const cli = process.env.npm_execpath;
-  if (!cli) throw new Error('Run package tests through pnpm.');
-
-  return /\.[cm]?js$/i.test(cli)
-    ? execute(process.execPath, [cli, ...args], { cwd })
-    : execute(cli, args, { cwd });
-}
 
 it('installs the packed SDK and server without Discord and calls the gateway from ESM', async () => {
   const repository = fileURLToPath(new URL('../../', import.meta.url));

@@ -6,19 +6,30 @@ import { defineConfig } from 'tsdown';
 const execute = promisify(execFile);
 const writer = fileURLToPath(new URL('./build/write-plugin-manifest.entry.ts', import.meta.url));
 
-export default defineConfig(({ watch }) => ({
-  entry: ['src/index.ts', 'src/rpc.plugin.ts'],
+export default defineConfig(({ watch }) => {
+  let previousWrite = Promise.resolve();
 
-  format: ['esm'],
-  fixedExtension: false,
+  return {
+    entry: ['src/index.ts', 'src/rpc.plugin.ts'],
 
-  dts: true,
+    format: ['esm'],
+    fixedExtension: false,
 
-  clean: !watch,
-  sourcemap: true,
-  hash: false,
+    dts: true,
 
-  async onSuccess(config, signal) {
-    await execute(process.execPath, [writer, import.meta.dirname, config.outDir], { signal });
-  },
-}));
+    clean: !watch,
+    sourcemap: true,
+    hash: false,
+
+    hooks: {
+      'build:done'({ options: { outDir } }) {
+        const write = previousWrite.then(async () => {
+          await execute(process.execPath, [writer, import.meta.dirname, outDir]);
+        });
+        // Report this write's error to tsdown and still run the next write.
+        previousWrite = write.catch(() => {});
+        return write;
+      },
+    },
+  };
+});

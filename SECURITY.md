@@ -2,12 +2,13 @@
 
 ## Reporting a Vulnerability
 
-Report vulnerabilities privately to **hello@spraxium.com**, following the framework's security reporting channel. Include the affected package and version, reproduction steps and expected impact. Do not disclose vulnerabilities in public GitHub issues.
+Report vulnerabilities privately through [GitHub's private vulnerability reporting form](https://github.com/spraxium/rpc/security/advisories/new) or by emailing **hello@spraxium.com**, following the framework's security reporting channel. Include the affected package and version, reproduction steps, and expected impact. Do not disclose vulnerabilities in public GitHub issues.
 
 Packages in scope:
 
 - `@spraxium/rpc-protocol`
 - `@spraxium/rpc-client`
+- `@spraxium/rpc-server`
 - `@spraxium/rpc`
 
 ## Security Model

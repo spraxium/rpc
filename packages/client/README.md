@@ -28,6 +28,6 @@ try {
 }
 ```
 
-In a web server, create one client at startup, reuse it in routes, and close it when the process shuts down. A call can take an `AbortSignal` as `signal`. Catch `RpcClientError` and use its `code` to decide how the backend should respond.
+In a web server, create one client at startup, reuse it in routes, and close it when the process shuts down. A call can take an `AbortSignal` as `signal`. Catch `RpcClientError` and use its `code` to decide how the backend should respond. Requires Node.js 22.23.4+, 24.22.1+, or 26.12.1+; use HTTPS for non-loopback hosts.
 
-[Backend examples](https://spraxium.com/en/guide/rpc-backends) · [NestJS](https://spraxium.com/en/guide/rpc-nestjs) · [First call](https://spraxium.com/en/guide/rpc-quickstart)
+[RPC overview](https://spraxium.com/en/guide/rpc-overview) · [First call](https://spraxium.com/en/guide/rpc-quickstart) · [Backend examples](https://spraxium.com/en/guide/rpc-backends) · [NestJS](https://spraxium.com/en/guide/rpc-nestjs)

@@ -1,11 +1,27 @@
 {
   "name": "@spraxium/rpc",
   "version": "0.11.0",
-  "description": "Authenticated ConnectRPC handlers for Spraxium bots with native shard IPC",
-  "homepage": "https://spraxium.com/en/guide/rpc-overview",
+  "description": "Official RPC plugin for Spraxium Discord bots exposing authenticated ConnectRPC handlers with native shard routing",
+  "homepage": "https://spraxium.com/",
   "bugs": {
     "url": "https://github.com/spraxium/rpc/issues"
   },
+  "author": {
+    "name": "Spacelaxy",
+    "url": "https://github.com/spacelaxy"
+  },
+  "keywords": [
+    "spraxium",
+    "discord",
+    "discord.js",
+    "discord-bot",
+    "typescript",
+    "rpc",
+    "connectrpc",
+    "sharding",
+    "ipc",
+    "decorators"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/spraxium/rpc.git",

@@ -26,8 +26,7 @@ export default defineConfig(({ watch }) => {
         const write = previousWrite.then(async () => {
           await execute(process.execPath, [writer, import.meta.dirname, outDir]);
         });
-        // Report this write's error to tsdown and still run the next write.
-        previousWrite = write.catch(() => {});
+        previousWrite = write.catch(() => undefined);
         return write;
       },
     },

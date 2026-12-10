@@ -1,5 +1,16 @@
 # @spraxium/rpc
 
+## 0.12.0
+
+### Minor Changes
+
+- Support the Spraxium 0.12 framework and verify that the bot adapter ships its plugin manifest. Keep the RPC examples on the supported Node.js release lines and update the package metadata.
+
+### Patch Changes
+
+- @spraxium/rpc-protocol@0.12.0
+- @spraxium/rpc-server@0.12.0
+
 ## 0.11.0
 
 ### Minor Changes

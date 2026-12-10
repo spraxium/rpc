@@ -7,7 +7,7 @@
 
 Use RPC when a separate process needs something from your Spraxium bot. A dashboard can ask for a guild's name and get JSON back. The Discord token stays in the bot.
 
-Put `@spraxium/rpc` in the bot and `@spraxium/rpc-client` in your backend. Use Spraxium framework 0.11.x and Node.js 22.23.4+, 24.22.1+, or 26.12.1+ within each major line. Follow the three files under [First call](#first-call). For a web project with `@spraxium/http`, keep the route in your backend and [move the bot call](#migrate-from-http). [Full guide](https://spraxium.com/en/guide/rpc-quickstart) · [HTTP migration](https://spraxium.com/en/guide/rpc-http-migration)
+Put `@spraxium/rpc` in the bot and `@spraxium/rpc-client` in your backend. Use Spraxium framework 0.12.x and Node.js 22.23.4+, 24.22.1+, or 26.12.1+ within each major line. Follow the three files under [First call](#first-call). For a web project with `@spraxium/http`, keep the route in your backend and [move the bot call](#migrate-from-http). [Full guide](https://spraxium.com/en/guide/rpc-quickstart) · [HTTP migration](https://spraxium.com/en/guide/rpc-http-migration)
 
 For two-way calls where the bot also calls your backend, run [`@spraxium/rpc-server`](packages/server) in the backend and use [`@spraxium/rpc-client`](packages/client) in the bot. It runs a separate gateway with its own URL and token. [Node.js server guide](https://spraxium.com/en/guide/rpc-node-server) · [Two-way NestJS guide](https://spraxium.com/en/guide/rpc-nestjs-two-way)
 

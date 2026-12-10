@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+
+The bot adapter now supports Spraxium 0.12. Update `@spraxium/rpc` alongside Core, Common, and Logger when upgrading the bot. Packages that run outside the bot, such as the client and the standalone server, keep using the v1 protocol.
+
+The adapter ships the plugin manifest that the Spraxium CLI reads when loading plugins. The examples use the supported Node.js release lines, and the standalone server now includes its license in the npm package.
+
 ## 0.10.1
 
 A Spraxium bot can now start a call to your backend too. For example, the dashboard can still ask the bot for a server's member count. When someone runs `/ticket`, the bot can ask the backend to create the ticket and use the ID it gets back in its Discord reply.

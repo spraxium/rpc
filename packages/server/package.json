@@ -1,6 +1,6 @@
 {
   "name": "@spraxium/rpc-server",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Standalone authenticated ConnectRPC server for Node.js backends to receive typed RPC calls from Spraxium bots and services",
   "homepage": "https://spraxium.com/",
   "bugs": {

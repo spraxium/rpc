@@ -2,7 +2,7 @@
 
 Run an authenticated RPC gateway inside a Spraxium Discord bot. A separate Node.js backend can call a registered method and receive JSON while the Discord token stays in the bot.
 
-Use Spraxium 0.11.x, Discord.js 14.28.1 (or a compatible 14.x release), and Node.js 22.23.4+, 24.22.1+, or 26.12.1+. Install the plugin in the bot.
+Use Spraxium 0.12.x, Discord.js 14.28.1 (or a compatible 14.x release), and Node.js 22.23.4+, 24.22.1+, or 26.12.1+. Install the plugin in the bot.
 
 ```sh
 pnpm add @spraxium/rpc

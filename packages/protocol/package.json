@@ -1,6 +1,6 @@
 {
   "name": "@spraxium/rpc-protocol",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Versioned Protobuf gateway schema and JSON wire contract shared by Spraxium RPC clients, servers, and bot plugins",
   "homepage": "https://spraxium.com/",
   "bugs": {

@@ -1,10 +1,10 @@
 {
   "repository": "spraxium/spraxium",
-  "tag": "@spraxium/core@0.11.0",
-  "version": "0.11.0",
+  "tag": "@spraxium/core@0.12.0",
+  "version": "0.12.0",
   "peers": {
-    "@spraxium/common": "^0.11.0",
-    "@spraxium/core": "^0.11.0",
-    "@spraxium/logger": "^0.11.0"
+    "@spraxium/common": "^0.12.0",
+    "@spraxium/core": "^0.12.0",
+    "@spraxium/logger": "^0.12.0"
   }
 }

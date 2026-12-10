@@ -46,6 +46,8 @@ Use the affected area as the scope, such as `rpc`, `client`, `server`, `protocol
 
 Record package changes with `pnpm changeset` in your pull request. All RPC packages share a fixed version in `.changeset/config.json`.
 
-When a changeset lands on `main`, the **Release** workflow (`release.yml`) runs the verification suite and opens or updates the version pull request (`🚀 release(rpc): bump package versions`). Merging that pull request into `main` builds and publishes the updated packages to npm automatically through OIDC trusted publishing and creates the release tags.
+When a changeset lands on `main`, the **Release** workflow (`release.yml`) runs the verification suite and opens or updates the version pull request (`🚀 release(rpc): bump package versions`). Merging that pull request stages the updated packages on npm through OIDC Trusted Publishing. The Git tags identify the staged commit.
 
-Publish the compatible framework version before merging a release that raises the framework peer range, and keep `compatibility/framework.json` aligned with `packages/spraxium/package.json`. Configure `release.yml` in `spraxium/rpc` as a trusted publisher for each RPC package on npm and enable the `npm publish` action.
+Review and approve the staged versions in npm's **Staged Packages** tab with 2FA. Approve the protocol first, then the client and server, and the bot adapter last so users can install its dependencies as soon as it becomes available.
+
+Publish the compatible framework version before merging a release that raises the framework peer range, and keep `compatibility/framework.json` aligned with `packages/spraxium/package.json`. Configure `release.yml` in `spraxium/rpc` as a trusted publisher for each RPC package on npm. The staging permission is sufficient.

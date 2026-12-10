@@ -1,9 +1,25 @@
 {
   "name": "@spraxium/rpc-server",
-  "version": "0.11.0",
-  "description": "Authenticated Spraxium RPC gateway for Node.js applications",
-  "homepage": "https://spraxium.com/en/guide/rpc-nestjs-two-way",
-  "bugs": { "url": "https://github.com/spraxium/rpc/issues" },
+  "version": "0.12.0",
+  "description": "Standalone authenticated ConnectRPC server for Node.js backends to receive typed RPC calls from Spraxium bots and services",
+  "homepage": "https://spraxium.com/",
+  "bugs": {
+    "url": "https://github.com/spraxium/rpc/issues"
+  },
+  "author": {
+    "name": "Spacelaxy",
+    "url": "https://github.com/spacelaxy"
+  },
+  "keywords": [
+    "spraxium",
+    "rpc",
+    "rpc-server",
+    "typed-rpc",
+    "connectrpc",
+    "nodejs",
+    "typescript",
+    "discord-bot"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/spraxium/rpc.git",
@@ -37,7 +53,7 @@
     "@spraxium/rpc-protocol": "workspace:*"
   },
   "engines": {
-    "node": ">=22.23.2 <27"
+    "node": "^22.23.4 || ^24.22.1 || ^26.12.1"
   },
   "license": "Apache-2.0",
   "publishConfig": {

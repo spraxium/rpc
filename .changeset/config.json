@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/@changesets/config@4.0.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [["@spraxium/rpc", "@spraxium/rpc-client", "@spraxium/rpc-protocol", "@spraxium/rpc-server"]],
@@ -6,5 +7,9 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": ["@spraxium/rpc-example-*"],
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  }
 }

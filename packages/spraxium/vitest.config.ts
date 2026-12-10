@@ -5,7 +5,6 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['test/**/*.test.ts'],
-    exclude: process.env.RPC_FRAMEWORK_FIXTURE ? [] : ['test/process.test.ts'],
-    passWithNoTests: true,
+    exclude: ['test/process.test.ts'],
   },
 });

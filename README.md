@@ -7,18 +7,27 @@
 
 Use RPC when a separate process needs something from your Spraxium bot. A dashboard can ask for a guild's name and get JSON back. The Discord token stays in the bot.
 
-Put `@spraxium/rpc` in the bot and `@spraxium/rpc-client` in your backend. Use Spraxium framework 0.11.x. Follow the three files under [First call](#first-call). For a web project with `@spraxium/http`, keep the route in your backend and [move the bot call](#migrate-from-http). [Full guide](https://spraxium.com/en/guide/rpc-quickstart) · [HTTP migration](https://spraxium.com/en/guide/rpc-http-migration)
+Put `@spraxium/rpc` in the bot and `@spraxium/rpc-client` in your backend. Use Spraxium framework 0.12.x and Node.js 22.23.4+, 24.22.1+, or 26.12.1+ within each major line. Follow the three files under [First call](#first-call). For a web project with `@spraxium/http`, keep the route in your backend and [move the bot call](#migrate-from-http). [Full guide](https://spraxium.com/en/guide/rpc-quickstart) · [HTTP migration](https://spraxium.com/en/guide/rpc-http-migration)
 
-Starting with RPC 0.10.1, the bot can also call your backend. Run [`@spraxium/rpc-server`](packages/server) in the backend and use the same client package in the bot. It's a separate gateway with its own URL and token. The [two-way NestJS guide](https://spraxium.com/en/guide/rpc-nestjs-two-way) shows both directions and includes a plain Node.js example.
+For two-way calls where the bot also calls your backend, run [`@spraxium/rpc-server`](packages/server) in the backend and use [`@spraxium/rpc-client`](packages/client) in the bot. It runs a separate gateway with its own URL and token. [Node.js server guide](https://spraxium.com/en/guide/rpc-node-server) · [Two-way NestJS guide](https://spraxium.com/en/guide/rpc-nestjs-two-way)
+
+## Packages
+
+| Package | Description |
+| --- | --- |
+| [`@spraxium/rpc`](packages/spraxium) | Official RPC plugin for Spraxium Discord bots with authenticated ConnectRPC handlers and native shard routing |
+| [`@spraxium/rpc-client`](packages/client) | Standalone typed Node.js RPC client for calling bots and gateways without `discord.js` |
+| [`@spraxium/rpc-server`](packages/server) | Standalone authenticated ConnectRPC server for Node.js backends receiving calls from bots or services |
+| [`@spraxium/rpc-protocol`](packages/protocol) | Shared Protobuf gateway schema and JSON wire contract for v1 clients and gateways |
 
 ## First call
 
 ~~~sh
 # Bot
-pnpm add @spraxium/rpc@0.11.0
+pnpm add @spraxium/rpc
 
 # Backend
-pnpm add @spraxium/rpc-client@0.11.0
+pnpm add @spraxium/rpc-client
 ~~~
 
 Generate a secret and set it as `SPRAXIUM_RPC_TOKEN` in both processes.
@@ -120,6 +129,6 @@ const guild = await rpc.call('guild.get', { guildId }, { timeoutMs: 3_000 });
 
 After moving your last route, remove `HttpModule`, `defineHttp` and `@spraxium/http`.
 
-All examples are written in TypeScript. Run `pnpm build`, then start the bot and one backend from the [examples guide](https://spraxium.com/en/guide/rpc-backends). The standalone client examples include an ESM entry point and a CommonJS entry point built from `commonjs.cts`. [Example source](examples) · [Migration skill](SKILL.md) · [Contributing](CONTRIBUTING.md)
+All examples are written in TypeScript. Run `pnpm build`, then start the bot and one backend. The standalone client example (`examples/node-client`) includes an ESM entry point (`src/main.ts`) and a CommonJS entry point built from `src/commonjs.cts`. [Examples guide](https://spraxium.com/en/guide/rpc-backends) · [Example source](examples) · [Migration skill](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-For a coding agent, open the [migration skill](SKILL.md) and name the routes to move. Read the migration walkthrough in [English](https://spraxium.com/en/guide/rpc-http-migration), [português](https://spraxium.com/pt/guide/rpc-http-migration), or [español](https://spraxium.com/es/guide/rpc-http-migration).
+The migration walkthrough shows how to move routes one at a time and keep their access checks. [English](https://spraxium.com/en/guide/rpc-http-migration) · [Português](https://spraxium.com/pt/guide/rpc-http-migration) · [Español](https://spraxium.com/es/guide/rpc-http-migration)

@@ -1,11 +1,25 @@
 {
   "name": "@spraxium/rpc-client",
-  "version": "0.11.0",
-  "description": "Independent typed Node.js client for Spraxium RPC",
-  "homepage": "https://spraxium.com/en/guide/rpc-overview",
+  "version": "0.12.0",
+  "description": "Standalone typed Node.js RPC client for calling Spraxium bots and RPC gateways from any backend without discord.js",
+  "homepage": "https://spraxium.com/",
   "bugs": {
     "url": "https://github.com/spraxium/rpc/issues"
   },
+  "author": {
+    "name": "Spacelaxy",
+    "url": "https://github.com/spacelaxy"
+  },
+  "keywords": [
+    "spraxium",
+    "rpc-client",
+    "typed-rpc",
+    "nodejs",
+    "typescript",
+    "rpc",
+    "connectrpc",
+    "discord-bot"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/spraxium/rpc.git",
@@ -35,7 +49,7 @@
     "@spraxium/rpc-protocol": "workspace:*"
   },
   "engines": {
-    "node": ">=22.23.2 <27"
+    "node": "^22.23.4 || ^24.22.1 || ^26.12.1"
   },
   "license": "Apache-2.0",
   "publishConfig": {

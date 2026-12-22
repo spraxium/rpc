@@ -1,5 +1,11 @@
 # @spraxium/rpc-protocol
 
+## 0.12.1
+
+### Patch Changes
+
+- 2ad047b: Update Koa in the RPC example and refresh the workspace versions of Vite, Vitest and semver. The RPC API and wire format are unchanged.
+
 ## 0.12.0
 
 No changes in this release.

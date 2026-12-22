@@ -1,6 +1,6 @@
 {
   "name": "@spraxium/rpc",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "Official RPC plugin for Spraxium Discord bots exposing authenticated ConnectRPC handlers with native shard routing",
   "homepage": "https://spraxium.com/",
   "bugs": {
